@@ -1,0 +1,1 @@
+ALTER TABLE "sale" ADD COLUMN "from_shipment_receipt" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,496 @@
+@font-face {
+    font-family: "PSM Inter";
+    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    --psm-canvas: #f1f0eb;
+    --psm-surface: #fffefa;
+    --psm-ink: #252a26;
+    --psm-muted: #555c55;
+    --psm-border: #dadbd3;
+    --psm-control: #777f75;
+    --psm-accent: #354a3e;
+    --psm-accent-hover: #293b31;
+    --psm-accent-ink: #ffffff;
+    --psm-tint: #eceee7;
+    --psm-danger: #9b342c;
+    --psm-panel: #e4e4db;
+    --psm-panel-ink: #2b332e;
+    --psm-orbit: #858e7b75;
+    --psm-orbit-accent: #647158;
+    --psm-shadow: #393c3020;
+    --psm-field-height: 3rem;
+    --psm-radius: .625rem;
+    --psm-inset: clamp(1.125rem, 4vw, 3.25rem);
+    --psm-motion: 160ms ease;
+    --psm-scene-duration: 7.5s;
+    --psm-scene-lift: -.575rem;
+    --psm-scene-tilt: 9deg;
+}
+
+#keycloak-bg {
+    --pf-v5-global--FontFamily--sans-serif: "PSM Inter", system-ui, sans-serif;
+    --pf-v5-global--FontFamily--heading--sans-serif: var(--pf-v5-global--FontFamily--sans-serif);
+    --pf-v5-global--Color--100: var(--psm-ink);
+    --pf-v5-global--Color--200: var(--psm-muted);
+    --pf-v5-global--link--Color: var(--psm-accent);
+    --pf-v5-global--link--Color--hover: var(--psm-accent-hover);
+    --pf-v5-global--BorderColor--100: var(--psm-border);
+    --pf-v5-global--BackgroundColor--100: var(--psm-surface);
+    --pf-v5-global--BackgroundColor--200: var(--psm-canvas);
+    margin: 0;
+    min-inline-size: 0;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    height: auto;
+    color: var(--psm-ink);
+    background: var(--psm-canvas);
+    font-family: "PSM Inter", system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+#keycloak-bg .pf-v5-c-login {
+    display: grid;
+    place-items: center;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding-block: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-bottom));
+    padding-inline: max(.875rem, env(safe-area-inset-left)) max(.875rem, env(safe-area-inset-right));
+    background: none;
+}
+
+#keycloak-bg .pf-v5-c-login__container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "main" "footer";
+    align-items: stretch;
+    gap: 0;
+    inline-size: min(100%, 36rem);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--psm-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: var(--psm-surface);
+    box-shadow: 0 1.25rem 3.25rem var(--psm-shadow);
+}
+
+#kc-header {
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    grid-template-areas: "identity scene" "motion scene";
+    align-content: center;
+    align-items: center;
+    justify-items: start;
+    gap: .5rem .5rem;
+    min-inline-size: 0;
+    min-block-size: 8rem;
+    margin: 0;
+    padding: var(--psm-inset);
+    overflow: hidden;
+    background: var(--psm-panel);
+    color: var(--psm-panel-ink);
+    text-align: start;
+}
+
+#kc-header::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background:
+        radial-gradient(ellipse at 75% 52%, #fffdf6a8, transparent 64%),
+        repeating-radial-gradient(ellipse 8rem 6rem at 100% 105%, transparent 0 19px, #767d6523 20px 21px, transparent 22px 28px);
+    mask-image: linear-gradient(115deg, transparent, black 72%);
+    pointer-events: none;
+}
+
+.psm-scene {
+    grid-area: scene;
+    position: relative;
+    isolation: isolate;
+    justify-self: center;
+    inline-size: min(100%, 13rem);
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+}
+
+.psm-orbit {
+    position: absolute;
+    inset: 22% 2% 23%;
+    border: 1px solid var(--psm-orbit);
+    border-radius: 50%;
+    transform: rotate(-24deg);
+}
+
+.psm-orbit::before {
+    position: absolute;
+    inset: 12% 5%;
+    border: 1px solid var(--psm-orbit);
+    border-radius: inherit;
+    content: "";
+}
+
+.psm-orbit::after {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: .375rem;
+    block-size: .375rem;
+    border-radius: 50%;
+    background: var(--psm-orbit-accent);
+    offset-path: ellipse(50% 50% at 50% 50%);
+    offset-distance: 18%;
+    content: "";
+}
+
+.psm-scene-shadow {
+    position: absolute;
+    inset: 77% 12% 3%;
+    background: radial-gradient(ellipse closest-side, #373e325c, transparent);
+    transform-origin: center;
+}
+
+.psm-scene-fruit {
+    position: absolute;
+    inset: 1% 8% 7%;
+    background: url("../img/psm-avocado.webp") center / contain no-repeat;
+    filter: drop-shadow(0 .5rem .625rem #383c302b);
+    transform-origin: 55% 53%;
+    transform: perspective(33rem) translateY(0) rotate(-3deg) rotateY(-7deg);
+}
+
+#keycloak-bg .psm-motion-control {
+    grid-area: motion;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid #929787;
+    border-radius: var(--psm-radius);
+    background: #f1f1e9;
+    color: var(--psm-accent);
+    cursor: pointer;
+    transition: background-color var(--psm-motion);
+}
+
+#keycloak-bg .psm-motion-control:hover { background: #f9f9f3; }
+
+.psm-motion-control::before {
+    inline-size: .75rem;
+    block-size: .875rem;
+    background: linear-gradient(90deg, currentColor 0 32%, transparent 32% 68%, currentColor 68%);
+    content: "";
+}
+
+#kc-header[data-motion-paused="true"] .psm-motion-control::before {
+    background: currentColor;
+    clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+}
+
+#kc-header-wrapper {
+    grid-area: identity;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    align-items: center;
+    gap: .75rem;
+    inline-size: auto;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    block-size: auto;
+    margin: 0;
+    /* The parent logo rule also uses important. */
+    color: var(--psm-panel-ink) !important;
+    font-size: clamp(1.25rem, 4vw, 1.625rem);
+    font-weight: 690;
+    line-height: 1.12;
+    letter-spacing: -.033em;
+    text-align: start;
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+
+#kc-header-wrapper::before {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid #405247;
+    border-radius: .875rem;
+    background: var(--psm-accent) url("../img/psm-mark.png") center / 1.625rem no-repeat;
+    content: "";
+}
+
+#keycloak-bg .pf-v5-c-login__main {
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--psm-inset);
+    color: var(--psm-ink);
+    background: var(--psm-surface);
+    box-shadow: none;
+    overflow-wrap: anywhere;
+}
+
+#keycloak-bg :is(.pf-v5-c-login__main-header, .pf-v5-c-login__main-body, .pf-v5-c-login__main-footer) {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+#keycloak-bg .pf-v5-c-login__main-header {
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    margin-block-end: 1.375rem;
+}
+
+#kc-page-title {
+    flex: 1 1 15rem;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--psm-ink);
+    font-family: inherit;
+    font-size: clamp(1.625rem, 4.8vw, 2.125rem);
+    font-weight: 690;
+    line-height: 1.17;
+    letter-spacing: -.035em;
+}
+
+#keycloak-bg .pf-v5-c-login__main-header-utilities {
+    grid-area: auto;
+    margin: 0;
+    inline-size: min(100%, 9.25rem);
+}
+
+#keycloak-bg .pf-v5-c-login__main-footer-band {
+    margin-block: 1.125rem 0;
+    padding: 1rem 0 0;
+    border-block-start: 1px solid var(--psm-border);
+    background: transparent;
+    color: var(--psm-muted);
+    text-align: start;
+}
+
+#keycloak-bg .pf-v5-c-form {
+    --pf-v5-c-form--GridGap: 1rem;
+    min-inline-size: 0;
+}
+
+#keycloak-bg .pf-v5-c-form__label-text {
+    color: var(--psm-ink);
+    font-weight: 600;
+}
+
+#keycloak-bg .pf-v5-c-form-control {
+    --pf-v5-c-form-control--BackgroundColor: var(--psm-surface);
+    --pf-v5-c-form-control--Color: var(--psm-ink);
+    --pf-v5-c-form-control--BorderTopColor: var(--psm-control);
+    --pf-v5-c-form-control--BorderRightColor: var(--psm-control);
+    --pf-v5-c-form-control--BorderBottomColor: var(--psm-control);
+    --pf-v5-c-form-control--BorderLeftColor: var(--psm-control);
+    --pf-v5-c-form-control--hover--BorderBottomColor: var(--psm-accent);
+    --pf-v5-c-form-control--focus--BorderBottomColor: var(--psm-accent);
+    min-inline-size: 0;
+    min-block-size: var(--psm-field-height);
+    border-radius: var(--psm-radius);
+    box-shadow: inset 0 0 0 1px var(--psm-control);
+    transition: background-color var(--psm-motion), box-shadow var(--psm-motion);
+}
+
+#keycloak-bg .pf-v5-c-form-control::before,
+#keycloak-bg .pf-v5-c-form-control::after {
+    border: 0;
+    box-shadow: none;
+}
+
+#keycloak-bg .pf-v5-c-form-control:focus-within {
+    box-shadow: inset 0 0 0 2px var(--psm-accent);
+}
+
+#keycloak-bg .pf-v5-c-form-control:is(.pf-m-error, :has([aria-invalid="true"])) {
+    box-shadow: inset 0 0 0 2px var(--psm-danger);
+}
+
+#keycloak-bg .pf-v5-c-form-control :is(input, select, textarea) {
+    min-block-size: var(--psm-field-height);
+    color: var(--psm-ink);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+#keycloak-bg .pf-v5-c-form-control input::placeholder { color: var(--psm-muted); }
+
+#keycloak-bg .pf-v5-c-input-group { min-inline-size: 0; }
+#keycloak-bg .pf-v5-c-input-group__item.pf-m-fill { min-inline-size: 0; }
+
+#keycloak-bg .pf-v5-c-input-group__item:not(:last-child) .pf-v5-c-form-control {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+#keycloak-bg .pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+    flex: none;
+    min-inline-size: var(--psm-field-height);
+    min-block-size: var(--psm-field-height);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}
+
+#keycloak-bg .pf-v5-c-button {
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    border-radius: var(--psm-radius);
+    font-family: inherit;
+    font-weight: 640;
+    white-space: normal;
+    transition: background-color var(--psm-motion), color var(--psm-motion), transform var(--psm-motion);
+}
+
+#keycloak-bg .pf-v5-c-button::after { border-radius: inherit; }
+
+#keycloak-bg .pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--m-primary--BackgroundColor: var(--psm-accent);
+    --pf-v5-c-button--m-primary--Color: var(--psm-accent-ink);
+    --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--psm-accent-hover);
+    --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--psm-accent-hover);
+    --pf-v5-c-button--m-primary--active--BackgroundColor: var(--psm-accent-hover);
+    min-block-size: 3.125rem;
+}
+
+#keycloak-bg #kc-login:not(:disabled):active { transform: translateY(1px); }
+
+#keycloak-bg .pf-v5-c-button:is(.pf-m-secondary, .pf-m-control) {
+    --pf-v5-c-button--m-secondary--Color: var(--psm-accent);
+    --pf-v5-c-button--m-secondary--BorderColor: var(--psm-control);
+    --pf-v5-c-button--m-secondary--hover--BorderColor: var(--psm-accent);
+    --pf-v5-c-button--m-control--BackgroundColor: var(--psm-surface);
+    --pf-v5-c-button--m-control--Color: var(--psm-ink);
+    --pf-v5-c-button--m-control--BorderTopColor: var(--psm-control);
+    --pf-v5-c-button--m-control--BorderRightColor: var(--psm-control);
+    --pf-v5-c-button--m-control--BorderBottomColor: var(--psm-control);
+    --pf-v5-c-button--m-control--BorderLeftColor: var(--psm-control);
+    --pf-v5-c-button--m-control--hover--BackgroundColor: var(--psm-tint);
+}
+
+#keycloak-bg .pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after {
+    border: 1px solid var(--psm-control);
+}
+
+#keycloak-bg .pf-v5-c-form-control :is(input, select, textarea):focus-visible { outline: none; }
+
+#keycloak-bg input:is([type="checkbox"], [type="radio"]) { accent-color: var(--psm-accent); }
+
+#keycloak-bg :is(a, .pf-v5-c-button.pf-m-link) {
+    color: var(--psm-accent);
+    text-underline-offset: .17em;
+}
+#keycloak-bg a:hover { color: var(--psm-accent-hover); }
+#keycloak-bg :is(.pf-v5-c-button, .psm-motion-control, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--psm-accent);
+    outline-offset: 2px;
+}
+
+#keycloak-bg .pf-v5-c-alert { border-radius: var(--psm-radius); }
+#keycloak-bg .pf-v5-c-helper-text__item-text.pf-m-error { color: var(--psm-danger); }
+#keycloak-bg :is(img, canvas, pre, code) { max-inline-size: 100%; }
+#keycloak-bg pre { white-space: pre-wrap; }
+
+@media (min-width: 54rem) {
+    #keycloak-bg .pf-v5-c-login__container {
+        inline-size: min(100%, 63rem);
+        grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+        grid-template-areas: "header main" "header footer";
+    }
+
+    #kc-header {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "identity" "scene" "motion";
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        align-content: start;
+        align-items: start;
+        gap: .75rem;
+    }
+
+    .psm-scene {
+        align-self: center;
+        inline-size: min(100%, 17rem);
+        margin-block: .25rem;
+    }
+
+    #kc-header-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        max-inline-size: 100%;
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    #kc-header-wrapper::before {
+        inline-size: 3.125rem;
+        block-size: 3.125rem;
+        background-size: 1.875rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #keycloak-bg .pf-v5-c-login__container {
+        animation: psm-sign-in-enter 320ms cubic-bezier(.2, .7, .25, 1) both;
+    }
+
+    .psm-scene-fruit {
+        animation: psm-fruit-drift var(--psm-scene-duration) ease-in-out infinite;
+    }
+
+    .psm-scene-shadow {
+        animation: psm-shadow-drift var(--psm-scene-duration) ease-in-out infinite;
+    }
+
+    .psm-orbit::after {
+        animation: psm-orbit-travel var(--psm-scene-duration) linear infinite;
+    }
+
+    .psm-scene[data-motion-active="false"] :is(.psm-scene-fruit, .psm-scene-shadow),
+    .psm-scene[data-motion-active="false"] .psm-orbit::after {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes psm-fruit-drift {
+    0%, 100% { transform: perspective(33rem) translateY(0) rotate(-3deg) rotateY(-7deg); }
+    26% { transform: perspective(33rem) translateY(var(--psm-scene-lift)) rotate(1deg) rotateY(var(--psm-scene-tilt)); }
+    53% { transform: perspective(33rem) translateY(-.22rem) rotate(4deg) rotateY(5deg); }
+    78% { transform: perspective(33rem) translateY(.17rem) rotate(-1deg) rotateY(-3deg); }
+}
+
+@keyframes psm-shadow-drift {
+    0%, 100% { opacity: .72; transform: scaleX(.94); }
+    26% { opacity: .41; transform: scaleX(.78); }
+    53% { opacity: .58; transform: scaleX(.87); }
+    78% { opacity: .83; transform: scaleX(1.03); }
+}
+
+@keyframes psm-orbit-travel {
+    from { offset-distance: 18%; }
+    to { offset-distance: 118%; }
+}
+
+@keyframes psm-sign-in-enter {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #keycloak-bg *, #keycloak-bg *::before, #keycloak-bg *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    #keycloak-bg .psm-motion-control { display: none; }
+    #keycloak-bg #kc-login:active { transform: none; }
+}

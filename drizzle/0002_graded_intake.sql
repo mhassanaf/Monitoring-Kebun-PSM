@@ -1,0 +1,1 @@
+ALTER TABLE "stock_batch" ADD COLUMN "intake_loss" jsonb;
